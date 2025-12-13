@@ -1,0 +1,42 @@
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/component/navbar";
+import Footer from "@/component/footer";
+import SessionWrapper from "@/component/sessionWrapper";
+
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata = {
+  title: "get me a chai - fund your project with chai",
+  description: "this website is cowd funding for platfrom for creaters",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <SessionWrapper>
+
+        <Navbar/>
+        <div className="min-h-[82vh] bg-black text-white bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]">
+       
+         
+        {children}
+        </div>
+        <Footer/>
+        </SessionWrapper>
+      </body>
+    </html>
+  );
+}
